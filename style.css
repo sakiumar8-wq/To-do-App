@@ -1,0 +1,217 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --background: #ffffff;
+  --secondary-bg: #f8f7fc;
+  --primary-accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --heading-text: #1e1b2e;
+  --complete-text: #9ca3af;
+  --secondary-text: #6b7280;
+  --border: #e5e7eb;
+  --danger: #dc2626;
+}
+
+body {
+  background-color: var(--background);
+  font-family: sans-serif;
+  padding: 30px;
+}
+
+.Todo-app {
+  background-color: var(--background);
+  min-height: 100vh;
+  height: fit-content;
+  max-width: 1024px;
+  width: 100%;
+  margin: 0px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.Todo-app .heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 15px auto;
+}
+.heading h1 {
+  font-size: 1.8rem;
+  color: var(--heading-text);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.heading p {
+  color: var(--secondary-text);
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.input-field {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px auto 15px;
+}
+.input-field input {
+  flex: 1;
+  background-color: var(--secondary-bg);
+  padding: 12px 14px;
+  border-radius: 5px;
+  border: 1px solid var(--border);
+  color: var(--heading-text);
+  font-weight: 500;
+}
+.input-field input:focus {
+  outline: none;
+  border: 1px solid var(--primary-accent);
+  box-shadow: 0px 0px 2px var(--accent-hover);
+}
+
+.input-field #add-btn {
+  padding: 12px 20px;
+  background-color: var(--primary-accent);
+  border: none;
+  border-radius: 5px;
+  color: var(--background);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+#add-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.catagories-con {
+  display: flex;
+  gap: 18px;
+  width: 100%;
+  margin: 10px auto 14px;
+  align-items: center;
+}
+
+.catagories-con .btn {
+  padding: 8px 20px;
+  background: none;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.catagories-con .btn.active {
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--primary-accent);
+}
+
+.Todo-app .todo-conatainer {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--secondary-bg);
+  width: 100%;
+  padding: 20px;
+  margin: 10px auto;
+  border-radius: 10px;
+  height: fit-content;
+}
+
+.Todo-app .clear-con {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  margin: 10px auto;
+}
+
+.clear-con #clear-completed {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--danger);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+/* JS classes  */
+.todo-conatainer div {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-conatainer div .item {
+  list-style-type: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 12px 0px 20px;
+  width: 100%;
+  transition: all 0.5s ease;
+}
+
+.item p {
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: wrap;
+}
+.todo-conatainer .con input {
+  width: 30px;
+  height: 25px;
+  background: var(--background);
+  -webkit-appearance: none;
+  border: 1px solid var(--border);
+  appearance: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  margin: auto;
+  transition: all 0.2s ease;
+}
+
+.todo-conatainer .con input:focus {
+  outline: none;
+}
+.todo-conatainer .con input::before {
+  content: "\2714";
+  font-family: "font-awesome 5";
+}
+
+.catagories-con .con,
+input,
+i {
+  color: #ffffff;
+  font-size: 0.8rem;
+}
+
+.con button {
+  border: none;
+  background: none;
+  color: var(--danger);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1440px) {
+  .Todo-app {
+    align-items: start;
+    justify-content: start;
+    padding-top: 50px;
+  }
+}
